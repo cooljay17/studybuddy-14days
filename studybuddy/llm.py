@@ -22,4 +22,4 @@ reply = get_llm(1.0).invoke([
     ("system", "You are an advanced researcher."),
     ("human", "Explain what an LLM is in 3 short lines."),
 ])
-print("Max temperature reply-->",reply.content)
+print("1.0 temperature with different system reply-->",reply.content)
