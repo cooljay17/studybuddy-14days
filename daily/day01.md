@@ -1,4 +1,4 @@
-# Day 01: AI Agents, Chatbots & the AI Ecosystem
+# DAY 01 (21/12/26) – AI Agents, Chatbots & the AI Ecosystem
 
 ## Task Prompt
 > Write in one or two lines what an AI agent is and how it differs from a chatbot. Then draw the AI, ML, DL and GenAI circles on paper and add two real examples to each (for example spam filters, face unlock, ChatGPT). Then ask any free chatbot the same question twice and note how the answers differ. Finally, try to catch one hallucination: ask about a very local or very recent fact and check the answer.
