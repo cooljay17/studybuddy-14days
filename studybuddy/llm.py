@@ -46,4 +46,4 @@ def compare_models():
         print(f"{name}: {time.time() - start:.1f}s -> {answer}")
 
 
-compare_models()
+#compare_models()
