@@ -1,6 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-import llm 
+import llm
+from schemas import FlashcardSet 
 
 llm = llm.get_llm("external", 0.0)
 
@@ -24,3 +25,11 @@ study_chain = explain_chain | (lambda text: {"text": text}) | points | llm | Str
 topics = [{"level": "School", "topic": t} for t in ["Solar Eclipse", "Snow", "Mt.Everest"]]
 for result in study_chain.batch(topics):
         print(result, "\n---")
+
+#day 5
+card_maker = llm.with_structured_output(FlashcardSet)
+result = card_maker.invoke("Make 5 beginner flashcards about SQL Rank Functions.")
+print("Topic==>",result.topic)
+for card in result.cards:
+    print("Q:", card.question)
+    print("A:", card.answer, "\n")
