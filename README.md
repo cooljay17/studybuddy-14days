@@ -11,6 +11,9 @@ This space serves as a personal log to document my daily progress throughout the
 * **Hands-On Challenges:** Completed exercises, comparisons, and visual diagrams.
 * **Experiments & Verification Logs:** Prompt tests, model consistency checks, and hallucination evaluations.
 
+# Mini Project Snapshot
+![Streamlit App](https://github.com/cooljay17/studybuddy-14days/tree/main/daily/Screenshot _mini_project.png)
+
 ## Program Reference
 * **Challenge Board:** [14 Days of AI Agent — Phase 1 (Notion)](https://indiandataclub.notion.site/14-Days-of-AI-Agent-Phase-1-43a9b695c41181a79587fd8fbed4dd6c)
 * **Community:** [Indian Data Club](https://www.indiandataclub.com/)
