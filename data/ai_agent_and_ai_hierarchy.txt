@@ -1,0 +1,70 @@
+================================================================================
+WHAT IS AN AI AGENT? AI VS ML VS DL VS GENAI
+================================================================================
+
+1. WHAT IS AN AI AGENT?
+--------------------------------------------------------------------------------
+An AI Agent is an autonomous software system that perceives its environment,
+reasons about how to achieve a specific goal, plans a sequence of actions, and
+uses external tools (such as web search, APIs, code execution, or databases) to
+execute tasks with minimal human intervention.
+
+Unlike a standard chatbot that simply responds to a single prompt, an AI Agent
+operates in a loop:
+  [Goal] -> [Plan] -> [Act using Tools] -> [Observe Result] -> [Repeat/Finish]
+
+Key characteristics of an AI Agent:
+- Autonomy: Decides which steps to take next on its own.
+- Tool Use: Connects to real-world systems (calendars, email, SQL, APIs).
+- Memory: Remembers past actions, context, and user preferences.
+- Reasoning: Breaks down complex problems into smaller, manageable subtasks.
+
+
+2. AI VS ML VS DL VS GENAI (THE HIERARCHY)
+--------------------------------------------------------------------------------
+These four terms are nested inside one another, moving from broadest concept
+to most specialized technology:
+
+  [ Artificial Intelligence (AI) ]
+    └── [ Machine Learning (ML) ]
+          └── [ Deep Learning (DL) ]
+                └── [ Generative AI (GenAI) ]
+                      └── Powers modern [ AI Agents ]
+
+* Artificial Intelligence (AI)
+  The broadest field of computer science focused on building machines capable
+  of performing tasks that typically require human intelligence (e.g.,
+  reasoning, decision-making, understanding language). Includes both simple
+  rule-based systems and modern learning models.
+
+* Machine Learning (ML)
+  A subset of AI where systems learn patterns directly from data instead of
+  being explicitly programmed with rules.
+  Example: Spam filters, credit card fraud detection, recommendation engines.
+
+* Deep Learning (DL)
+  A subset of ML that uses multi-layered artificial neural networks inspired by
+  the human brain to process vast amounts of unstructured data (images, audio,
+  text).
+  Example: Facial recognition, voice assistants, autonomous driving perception.
+
+* Generative AI (GenAI)
+  A subset of DL focused on creating *new* content—such as text, images, code,
+  audio, or video—based on patterns learned during training.
+  Example: Large Language Models (LLMs) like Gemini or GPT, image generators.
+
+
+3. QUICK COMPARISON SUMMARY
+--------------------------------------------------------------------------------
+| Concept | Core Function              | Example Application             |
+|---------|----------------------------|---------------------------------|
+| AI      | Mimics human intelligence  | Chess-playing program           |
+| ML      | Learns patterns from data  | Email spam filter               |
+| DL      | Learns via neural networks | Image/speech recognition        |
+| GenAI   | Creates new content        | Drafting emails or code         |
+| Agent   | Acts autonomously w/ tools | Booking a full trip end-to-end  |
+
+================================================================================
+Summary: AI is the goal, ML/DL are the methods, GenAI is the creator, and an
+AI Agent is the autonomous doer that combines GenAI with tools and planning.
+================================================================================

@@ -3,3 +3,7 @@ langchain-groq
 python-dotenv
 langchain-ollama
 streamlit
+langchain-unstructured 
+pypdf
+beautifulsoup4
+unstructured[pdf]
