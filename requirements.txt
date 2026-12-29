@@ -7,3 +7,7 @@ langchain-unstructured
 pypdf
 beautifulsoup4
 unstructured[pdf]
+langchain-text-splitters
+langchain-huggingface
+numpy
+sentence-transformers
