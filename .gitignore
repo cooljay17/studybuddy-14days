@@ -1,3 +1,4 @@
 .env
 studybuddy/__pycache__/chains.cpython-313.pyc
 studybuddy/__pycache__/loaders.cpython-313.pyc
+chroma_db/chroma.sqlite3
