@@ -19,34 +19,22 @@ def cosine(x, y):
     return 0.0 if denom == 0 else float(np.dot(x, y) / denom)
 
 
+CHROMA_DIR = "./chroma_db"
+
+
 def build_index():
-    embeddings = get_embeddings()
+    """Open the store. Add the documents only if it is empty."""
     store = Chroma(
         collection_name="studybuddy",
-        embedding_function=embeddings,
-        persist_directory="./chroma_db",
+        embedding_function=get_embeddings(),
+        persist_directory=CHROMA_DIR,
     )
+    if not store.get(limit=1)["ids"]:
+        store.add_documents(split_docs(load_all()))
+    return store
 
-    existing = store.get(limit=1)
-    if not existing.get("ids"):
-        docs = split_docs(load_all())
-        if docs:
-            store.add_documents(docs)
-
-    results = store.similarity_search("How are LLMs trained?", k=3)
-    for doc in results:
-        print(
-            doc.metadata.get("source"),
-            "page",
-            doc.metadata.get("page"),
-            "->",
-            doc.page_content[:120],
-        )
-
-    retriever = store.as_retriever(search_kwargs={"k": 4})
-    diverse = store.as_retriever(search_type="mmr", search_kwargs={"k": 4})
-    return store, retriever, diverse
-
+def get_retriever(k=4, search_type="similarity"):
+    return build_index().as_retriever(search_type=search_type, search_kwargs={"k": k})
 
 if __name__ == "__main__":
     build_index()
