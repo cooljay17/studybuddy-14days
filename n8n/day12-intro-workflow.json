@@ -1,0 +1,218 @@
+{
+  "name": "day12-intro-workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "04434f30-8ed0-49ff-a75a-ef16a7d2251b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Photosynthesis",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "StudyBuddy-n8n/1.0 (xxxx@gmail.com)"
+            },
+            {}
+          ]
+        },
+        "options": {
+          "response": {}
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3cf2b412-1e5a-4893-a61b-d16cccfed6fe",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cf442d1c-b7a1-44b3-956c-497e59461315",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "a3d30cf5-1008-46d2-979d-158ec6084fbc",
+              "name": "extract",
+              "value": "={{ $json.extract }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ca9e78f0-878c-48c5-9a16-f79e85b73bef",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic: {{ $json.title }}\nSummary: {{ $json.extract }}\n\nTurn this into exactly 3 StudyBuddy bullet points for quick revision. Keep each bullet concise and factual.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        672,
+        0
+      ],
+      "id": "d5c42b30-9ec2-4b2d-b9a0-6c61c588647b",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        744,
+        224
+      ],
+      "id": "73cc5389-1efb-4e5e-8142-d37f650a8261",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "qDp6whz0VmvmYHOf",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "HTTP Request": [
+      {
+        "json": {
+          "type": "standard",
+          "title": "Photosynthesis",
+          "displaytitle": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Photosynthesis</span></span>",
+          "namespace": {
+            "id": 0,
+            "text": ""
+          },
+          "wikibase_item": "Q11982",
+          "titles": {
+            "canonical": "Photosynthesis",
+            "normalized": "Photosynthesis",
+            "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Photosynthesis</span></span>"
+          },
+          "pageid": 24544,
+          "thumbnail": {
+            "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Photosynthesis_en.svg/330px-Photosynthesis_en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "width": 330,
+            "height": 330
+          },
+          "originalimage": {
+            "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Photosynthesis_en.svg/500px-Photosynthesis_en.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "width": 378,
+            "height": 378
+          },
+          "lang": "en",
+          "dir": "ltr",
+          "revision": "1393658225",
+          "tid": "25d2ec28-0291-11f2-bd5e-fc0e3a8775e8",
+          "timestamp": "2026-12-28T07:34:43Z",
+          "description": "Biological process to convert light into chemical energy",
+          "description_source": "local",
+          "content_urls": {
+            "desktop": {
+              "page": "https://en.wikipedia.org/wiki/Photosynthesis",
+              "revisions": "https://en.wikipedia.org/wiki/Photosynthesis?action=history",
+              "edit": "https://en.wikipedia.org/wiki/Photosynthesis?action=edit",
+              "talk": "https://en.wikipedia.org/wiki/Talk:Photosynthesis"
+            },
+            "mobile": {
+              "page": "https://en.wikipedia.org/wiki/Photosynthesis",
+              "revisions": "https://en.wikipedia.org/wiki/Special:History/Photosynthesis",
+              "edit": "https://en.wikipedia.org/wiki/Photosynthesis?action=edit",
+              "talk": "https://en.wikipedia.org/wiki/Talk:Photosynthesis"
+            }
+          },
+          "extract": "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel their metabolism. The term photosynthesis usually refers to oxygenic photosynthesis, a process that releases oxygen as a byproduct of water splitting. Photosynthetic organisms store the converted chemical energy within the bonds of intracellular organic compounds, typically carbohydrates like sugars, starches, phytoglycogen, and cellulose. When needing to use this stored energy, an organism's cells then metabolize the organic compounds through cellular respiration. Photosynthesis plays a critical role in producing and maintaining the oxygen content of the Earth's atmosphere, and it supplies most of the biological energy necessary for complex life on Earth.",
+          "extract_html": "<p><b>Photosynthesis</b> is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel their metabolism. The term <i>photosynthesis</i> usually refers to <b>oxygenic photosynthesis</b>, a process that releases oxygen as a byproduct of water splitting. Photosynthetic organisms store the converted chemical energy within the bonds of intracellular organic compounds, typically carbohydrates like sugars, starches, phytoglycogen, and cellulose. When needing to use this stored energy, an organism's cells then metabolize the organic compounds through cellular respiration. Photosynthesis plays a critical role in producing and maintaining the oxygen content of the Earth's atmosphere, and it supplies most of the biological energy necessary for complex life on Earth.</p>"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5509f6b3-6c43-4011-95f5-f7d389e8d9e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "88575ebeefd82c3caf96746c10abe91b448063a4ebb72897996c69327f639ea4"
+  },
+  "id": "lFUtWjzzupNRzkDu",
+  "tags": []
+}
